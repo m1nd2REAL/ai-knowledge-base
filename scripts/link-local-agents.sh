@@ -8,9 +8,12 @@ SNIPPET_MARKER="<!-- AI-KNOWLEDGE-BASE-POINTER -->"
 POINTER_BLOCK=$(cat <<EOF
 ${SNIPPET_MARKER}
 ## Personal AI Knowledge Base (Session Bootstrap)
-- **Knowledge Base URL**: \`${REPO_URL}\` (local mirror: \`${REPO_ROOT}\`)
-- **Mandatory Session-Start Step (Once per Session)**: At the start of each new conversation, **read the Mini Pointer Card \`POINTER.md\` once first** (read \`${REPO_ROOT}/POINTER.md\` if available locally; otherwise fetch \`POINTER.md\` from \`${REPO_URL}\` via \`gh api repos/m1nd2REAL/ai-knowledge-base/contents/POINTER.md -H "Accept: application/vnd.github.raw"\` or \`git\`) and strictly follow its core identity, U.S.-anchored search default, and default Chinese response rule throughout the session.
-- **Smart On-Demand Routing**: Do not re-read \`POINTER.md\` on subsequent turns. For general standalone questions, \`POINTER.md\` alone is sufficient; when a task involves the user's code standards, hardware/ROS 2 stack, active ventures, or past projects, **autonomously read only the 1–2 matching files** listed in \`POINTER.md\` without waiting to be asked (never bulk-read unrelated files). Whenever asked to add, edit, or sync knowledge base entries, activate and follow the \`ai-kb-sync\` skill (or \`AGENTS.md\` in \`${REPO_URL}\`).
+- The current GitHub username for YingQ is \`m1nd2REAL\`. Use this username even if the pointer card lists an older one.
+- **Source**: \`${REPO_URL}\` (branch \`main\`). Local fallback: \`${REPO_ROOT}\`.
+- **Once per new conversation**: Before any other context, fetch and read \`POINTER.md\` directly from GitHub with \`gh api 'repos/m1nd2REAL/ai-knowledge-base/contents/POINTER.md?ref=main' -H 'Accept: application/vnd.github.raw'\` or an equivalent fresh remote read. Only if retrieval fails or returns no usable content, read \`${REPO_ROOT}/POINTER.md\` and note the fallback. Follow its identity, U.S.-anchored search, and default Simplified Chinese rules throughout the session. Do not read the card again on later turns.
+- **On demand**: For standalone questions, stop after the card. For relevant tasks, load only the 1–2 matching files listed there. For each file, use the same GitHub-first procedure, replacing \`POINTER.md\` with its relative path. Fall back to the corresponding local file only if that remote read fails. If neither copy is available, report the missing file. Never bulk-load unrelated files.
+- **Code**: Before writing, porting, or reviewing code, load \`profile/preferences.md\` using the same procedure and apply its engineering and naming rules. Include \`profile/tech-stack.md\` when platform or workspace details matter.
+- **Maintenance**: When asked to add, edit, or sync knowledge base entries, follow the \`ai-kb-sync\` skill or the repository's \`AGENTS.md\`.
 EOF
 )
 

@@ -1,6 +1,8 @@
 # Mini Pointer Card (`POINTER.md`)
 
 > Read this file **once** at the start of each session. Follow the **Smart On-Demand Routing** rules below.
+> Fetch this card and each file selected below from GitHub `main` first. If a remote read fails, use the corresponding local file and note the fallback.
+> Read `profile/preferences.md` before writing, porting, or reviewing code.
 > Repository: `https://github.com/m1nd2REAL/ai-knowledge-base`
 
 ## 1. Non-Negotiable Core Rules

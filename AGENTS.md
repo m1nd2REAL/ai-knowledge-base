@@ -21,7 +21,9 @@
 Load context selectively based on task requirements rather than reading every file blindly:
 
 1. **Session-Start Entry (`POINTER.md`)**:
-   - Read `POINTER.md` once at the start of a session for core identity, U.S.-anchored search rules, Chinese output priority, and the on-demand file map.
+   - Start each new conversation by reading `POINTER.md` once from the current `main` branch of `m1nd2REAL/ai-knowledge-base` on GitHub. Use its identity, search, language, and routing rules throughout the session.
+   - For each file selected by the card, fetch that file from GitHub first. Use the corresponding local mirror file only if its remote copy cannot be retrieved. Tell the user when using a fallback.
+   - For coding tasks, read `profile/preferences.md` before writing, porting, or reviewing code. Include `profile/tech-stack.md` when platform or workspace details matter.
 2. **Core Persona & Operating Rules (When Deeper Detail Is Needed)**:
    - `profile/identity.md` — Nationality, commercial + technical role, global footprint, and domain expertise.
    - `profile/preferences.md` — U.S.-anchored search rules, executive communication style, and engineering standards.
